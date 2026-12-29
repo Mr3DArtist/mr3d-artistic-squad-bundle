@@ -555,6 +555,8 @@ window.demoGate = (play, calm, extra = {}) => {
   tabs.forEach((t, i) => { t.addEventListener('click', () => { select(t.dataset.id, false); const r = play.getBoundingClientRect(); if (r.top > innerHeight * .55) toStage(); }); t.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 4, ArrowUp: -4 }[e.key]; if (!d) return; e.preventDefault(); const n = tabs[(i + d + 8) % 8]; n.focus(); select(n.dataset.id, false); }); });
   /* the store picture in a tile leans towards the pointer */
   if (!calm) tabs.forEach(t => { t.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = t.getBoundingClientRect(); t.style.setProperty('--tx', ((.5 - (e.clientX - r.left) / r.width) * 14).toFixed(1) + 'px'); t.style.setProperty('--ty', ((.5 - (e.clientY - r.top) / r.height) * 10).toFixed(1) + 'px'); }); t.addEventListener('pointerleave', () => { t.style.removeProperty('--tx'); t.style.removeProperty('--ty'); }); });
+  /* in the frame of the store a jump to #try moves nothing, scrollIntoView does move the store page */
+  if (document.documentElement.classList.contains('is-embedded')) $$('a[href^="#"]:not(.x-skip)').forEach(a => a.addEventListener('click', e => { const to = document.getElementById(a.getAttribute('href').slice(1)); if (!to) return; e.preventDefault(); to.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }));
   $$('[data-open]').forEach(b => b.addEventListener('click', () => { select(b.dataset.open, true); toStage(); }));
 
   /* ---------- three things to play with ---------- */
