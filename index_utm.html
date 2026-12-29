@@ -146,8 +146,12 @@ svg:not(.demo *,.x-skin){width:16px;height:16px;flex:none;fill:none;stroke:curre
 
 .x-end>.x-card{overflow:hidden;min-height:clamp(420px,58vw,600px);display:flex;align-items:end}.x-end img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}.x-end .x-card>div{position:relative;z-index:1;width:100%;padding:clamp(90px,14vw,150px) clamp(20px,4.6vw,52px) clamp(24px,4.6vw,48px);display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px;background:linear-gradient(transparent,rgba(5,6,7,.86) 82%)}.x-end h2{max-width:13ch}
 
-/* in the store: no border of its own around the big picture */
-.is-embedded .x-hero{padding:0}.is-embedded .x-build{width:100%;border-radius:0 0 32px 32px}.is-embedded .x-shots{border-radius:0 0 32px 32px}
+/* in the store: the page has the color of the description box around it, so the padding of that box is not seen as a border. Nothing may show an edge at the sides of the frame */
+.is-embedded{--bg:#1f262d;--dim:#98a2ab}.is-embedded body{background:var(--bg)}
+.is-embedded .x-hero{padding:0}.is-embedded .x-build{width:100%}.is-embedded .x-wrap{width:min(1120px,100%)}
+.is-embedded main>section:not(.x-hero)::before{display:none}.is-embedded .x-row{background:none}.is-embedded .x-row:is(:hover,[open]){background:rgba(0,0,0,.2)}.x-group>p b,.x-maker b{white-space:nowrap}
+.is-embedded main{padding-bottom:12px}.is-embedded main>section:not(.x-hero){padding-top:52px}.is-embedded .x-watch{margin-top:0}
+.is-embedded .x-ground{-webkit-mask:linear-gradient(90deg,transparent,#000 90px calc(100% - 90px),transparent);mask:linear-gradient(90deg,transparent,#000 90px calc(100% - 90px),transparent)}
 
 /* ------------------------------------------------ the videos */
 .x-watch{margin-top:clamp(72px,11vw,136px)}.x-watch h2{margin-bottom:clamp(22px,3.4vw,36px)}
