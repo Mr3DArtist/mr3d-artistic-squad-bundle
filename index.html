@@ -86,7 +86,7 @@ svg:not(.demo *,.x-skin){width:16px;height:16px;flex:none;fill:none;stroke:curre
 
 /* ------------------------------------------------ the picker: the pictures from the store, whole and bright */
 .x-pick{display:grid;gap:26px}.x-group{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.x-group>p,.x-maker{grid-column:1/-1;display:flex;align-items:center;gap:11px;min-height:40px;font-size:19px;letter-spacing:-.025em;line-height:1.2}.x-group>p b,.x-maker b{font-weight:680}.x-group>p span{color:var(--dim);font-size:15px;letter-spacing:-.005em}
+.x-group>p,.x-maker{grid-column:1/-1;display:flex;align-items:center;gap:11px;min-height:40px;font-size:19px;letter-spacing:-.025em;line-height:1.2}.x-group>p b,.x-maker b{font-weight:680}.x-group>p span,.x-maker span{color:var(--dim);font-size:15px;letter-spacing:-.005em}
 .x-pick button{position:relative;display:block;padding:6px 6px 0;border:0;border-radius:18px;background:var(--panel);text-align:left;box-shadow:inset 0 0 0 1px var(--line);transition:translate .3s cubic-bezier(.2,.9,.3,1.3),box-shadow .2s,background-color .2s}
 .x-pick img:not(.x-logo){width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:13px;translate:var(--tx,0px) var(--ty,0px);transition:translate .25s ease-out}
 .x-pick button>span{display:flex;align-items:center;min-height:46px;padding:4px 7px 5px;font-size:15.5px;font-weight:600;letter-spacing:-.018em;line-height:1.15;color:#d8dee3;transition:color .2s}
@@ -128,6 +128,15 @@ svg:not(.demo *,.x-skin){width:16px;height:16px;flex:none;fill:none;stroke:curre
 .x-wipe{--g:45%;position:relative;aspect-ratio:16/8;overflow:hidden;border-radius:var(--r) var(--r) 0 0}.x-wipe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}.x-wipe .x-lit{clip-path:inset(0 0 0 var(--g))}
 .x-wipe u{position:absolute;top:0;bottom:0;left:var(--g);width:2px;margin-left:-1px;background:#fff;pointer-events:none}.x-wipe u::after{content:"";position:absolute;left:50%;top:50%;width:46px;height:46px;translate:-50% -50%;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/24px no-repeat}
 .x-wipe b{position:absolute;bottom:14px;padding:8px 13px;border-radius:12px;background:rgba(6,7,8,.76);font-size:14px;font-weight:600;line-height:1.2;pointer-events:none}.x-l{left:14px}.x-r{right:14px}.x-wipe input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}.x-wipe:focus-within{box-shadow:inset 0 0 0 3px var(--c)}
+
+/* the four packs: a picture that changes, its buttons, the words */
+.x-why .x-maker{padding-bottom:14px}.x-bento+.x-maker{margin-top:44px}.x-words p.x-who:not(.x-links){margin:0 0 7px;font-size:15px;font-weight:600;line-height:1.2;color:var(--c)}
+.x-four{grid-template-columns:repeat(2,minmax(0,1fr))}.x-rub{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r) var(--r) 0 0;background:#121314}.x-rub :is(img,canvas){position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.x-rub img:not([src]){visibility:hidden}
+.x-rub canvas{opacity:0;cursor:pointer;touch-action:pan-y;-webkit-tap-highlight-color:transparent}.x-rub canvas.x-on{opacity:1}[data-pack=skin] canvas{cursor:crosshair}
+.x-rub small{position:absolute;left:14px;bottom:14px;padding:8px 13px;border-radius:12px;background:rgba(6,7,8,.76);font-size:14px;font-weight:600;line-height:1.2;pointer-events:none;transition:opacity .3s}.x-rub .x-gone{opacity:0}
+.x-do{display:flex;gap:4px;margin:14px 14px 0;padding:5px;border-radius:18px;background:#1a1e23}.x-do button{flex:1;min-width:0;min-height:44px;padding:0 4px;border:0;border-radius:13px;background:none;color:var(--mut);font-size:15px;font-weight:600;letter-spacing:-.012em;transition:background-color .15s,color .15s}.x-do button:hover{color:var(--ink);background:#2a3037}.x-do [aria-pressed=true],.x-do [aria-pressed=true]:hover{background:var(--c);color:#07121a}
+.x-made{margin-top:16px;padding:0;max-width:64ch}
+@media (max-width:560px){.x-four{grid-template-columns:minmax(0,1fr)}}
 
 /* ------------------------------------------------ what is inside: one calm list */
 .x-in h2{margin-bottom:22px}.x-over{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:20px 30px;margin-bottom:10px}
@@ -255,23 +264,48 @@ svg:not(.demo *,.x-skin){width:16px;height:16px;flex:none;fill:none;stroke:curre
 
 <section class="x-why x-wrap" id="why" aria-labelledby="h2why">
   <h2 id="h2why">Why these eight work together.</h2>
+  <p class="x-maker"><img class="x-logo" src="media/mr3d.svg?v=f067366a" alt="" width="40" height="40"><b>Mr3D</b><span>Work faster</span></p>
   <div class="x-bento">
     <article class="x-card x-a" style="--c:#6fd6ff">
       <div class="x-find"><label class="x-search"><svg class="" viewBox="0 0 20 20" aria-hidden="true"><path d="M9 3.500a5.500 5.500 0 1 0 0 11 5.500 5.500 0 0 0 0-11zM13 13l4 4"/></svg><input type="search" id="find" placeholder="Search: scales, cloth, paint" aria-label="Search the brushes" autocomplete="off" spellcheck="false"></label>
         <div class="x-brushes" id="brushes"><button type="button" aria-pressed="false" data-s="3d/brush_general.webp?v=9d5e810d" style="--r:1;--n:12"><i></i><span>Clay Strips</span></button><button type="button" aria-pressed="false" data-s="3d/brush_alphas.webp?v=f85127bc" style="--r:1;--n:12"><i></i><span>Dragon Scales</span></button><button type="button" aria-pressed="false" data-s="3d/brush_general.webp?v=9d5e810d" style="--r:6;--n:12"><i></i><span>Snake Hook</span></button><button type="button" aria-pressed="false" data-s="3d/brush_alphas.webp?v=f85127bc" style="--r:5;--n:12"><i></i><span>Crack Burst</span></button><button type="button" aria-pressed="false" data-s="3d/brush_general.webp?v=9d5e810d" style="--r:3;--n:12"><i></i><span>Crease Sharp</span></button><button type="button" aria-pressed="false" data-s="3d/brush_alphas.webp?v=f85127bc" style="--r:2;--n:12"><i></i><span>Hex Plates</span></button><button type="button" aria-pressed="false" data-s="3d/brush_general.webp?v=9d5e810d" style="--r:4;--n:12"><i></i><span>Inflate/Deflate</span></button><button type="button" aria-pressed="false" data-s="3d/brush_alphas.webp?v=f85127bc" style="--r:6;--n:12"><i></i><span>Fish Scales</span></button><button type="button" aria-pressed="false" data-s="3d/brush_general.webp?v=9d5e810d" style="--r:7;--n:12"><i></i><span>Grab</span></button><button type="button" aria-pressed="false" data-s="3d/brush_cloth.webp?v=ef66987a" style="--r:3;--n:6"><i></i><span>Pinch Folds Cloth</span></button><button type="button" aria-pressed="false" data-s="3d/brush_alphas.webp?v=f85127bc" style="--r:3;--n:12"><i></i><span>Round Rivet</span></button><button type="button" aria-pressed="false" data-s="3d/brush_general.webp?v=9d5e810d" style="--r:2;--n:12"><i></i><span>Blob</span></button><button type="button" aria-pressed="false" data-s="3d/brush_general.webp?v=9d5e810d" style="--r:0;--n:12"><i></i><span>Draw</span></button><button type="button" aria-pressed="false" data-s="3d/brush_general.webp?v=9d5e810d" style="--r:5;--n:12"><i></i><span>Layer</span></button><button type="button" aria-pressed="false" data-s="3d/brush_general.webp?v=9d5e810d" style="--r:8;--n:12"><i></i><span>Twist</span></button><button type="button" aria-pressed="false" data-s="3d/brush_general.webp?v=9d5e810d" style="--r:9;--n:12"><i></i><span>Pinch/Magnify</span></button><button type="button" aria-pressed="false" data-s="3d/brush_general.webp?v=9d5e810d" style="--r:10;--n:12"><i></i><span>Scrape/Fill</span></button><button type="button" aria-pressed="false" data-s="3d/brush_general.webp?v=9d5e810d" style="--r:11;--n:12"><i></i><span>Smooth</span></button><button type="button" aria-pressed="false" data-s="3d/brush_alphas.webp?v=f85127bc" style="--r:0;--n:12"><i></i><span>Bricks</span></button><button type="button" aria-pressed="false" data-s="3d/brush_alphas.webp?v=f85127bc" style="--r:4;--n:12"><i></i><span>Zigzag Stitch</span></button><button type="button" aria-pressed="false" data-s="3d/brush_alphas.webp?v=f85127bc" style="--r:7;--n:12"><i></i><span>Knurl</span></button><button type="button" aria-pressed="false" data-s="3d/brush_alphas.webp?v=f85127bc" style="--r:8;--n:12"><i></i><span>Waves</span></button><button type="button" aria-pressed="false" data-s="3d/brush_alphas.webp?v=f85127bc" style="--r:9;--n:12"><i></i><span>Rivet Ring</span></button><button type="button" aria-pressed="false" data-s="3d/brush_alphas.webp?v=f85127bc" style="--r:10;--n:12"><i></i><span>Dashed Seam</span></button><button type="button" aria-pressed="false" data-s="3d/brush_alphas.webp?v=f85127bc" style="--r:11;--n:12"><i></i><span>Cross Stitch</span></button><button type="button" aria-pressed="false" data-s="3d/brush_paint.webp?v=ecb259e8" style="--r:0;--n:6"><i></i><span>Paint Soft</span></button><button type="button" aria-pressed="false" data-s="3d/brush_paint.webp?v=ecb259e8" style="--r:1;--n:6"><i></i><span>Paint Hard</span></button><button type="button" aria-pressed="false" data-s="3d/brush_paint.webp?v=ecb259e8" style="--r:2;--n:6"><i></i><span>Airbrush</span></button><button type="button" aria-pressed="false" data-s="3d/brush_paint.webp?v=ecb259e8" style="--r:3;--n:6"><i></i><span>Paint Square</span></button><button type="button" aria-pressed="false" data-s="3d/brush_paint.webp?v=ecb259e8" style="--r:4;--n:6"><i></i><span>Smear</span></button><button type="button" aria-pressed="false" data-s="3d/brush_paint.webp?v=ecb259e8" style="--r:5;--n:6"><i></i><span>Blur</span></button><button type="button" aria-pressed="false" data-s="3d/brush_cloth.webp?v=ef66987a" style="--r:0;--n:6"><i></i><span>Grab Cloth</span></button><button type="button" aria-pressed="false" data-s="3d/brush_cloth.webp?v=ef66987a" style="--r:1;--n:6"><i></i><span>Drag Cloth</span></button><button type="button" aria-pressed="false" data-s="3d/brush_cloth.webp?v=ef66987a" style="--r:2;--n:6"><i></i><span>Inflate Cloth</span></button><button type="button" aria-pressed="false" data-s="3d/brush_cloth.webp?v=ef66987a" style="--r:4;--n:6"><i></i><span>Push Cloth</span></button><button type="button" aria-pressed="false" data-s="3d/brush_cloth.webp?v=ef66987a" style="--r:5;--n:6"><i></i><span>Bend/Twist Cloth</span></button></div>
         <p class="x-found" id="found" role="status">36 brushes. Blender’s own and sample alphas by Mr3D</p></div>
-      <div class="x-words"><h3>Fewer interruptions while you sculpt</h3><p>Four packs hold 999 brushes. Brushaboo lets you browse large brush and alpha libraries by eye while you sculpt flesh, skin, alien anatomy and cave walls.</p><p class="x-links"><button type="button" data-clay data-open="clay">Try Brushaboo</button><button type="button" data-clay data-open="skin">Try the skin</button></p></div>
+      <div class="x-words"><p class="x-who">Brushaboo</p><h3>Fewer interruptions while you sculpt</h3><p>Four packs hold 999 brushes. Brushaboo lets you browse large brush and alpha libraries by eye while you sculpt flesh, skin, alien anatomy and cave walls.</p><p class="x-links"><button type="button" data-clay data-open="clay">Try Brushaboo</button><button type="button" data-clay data-open="skin">Try the skin</button></p></div>
     </article>
     <article class="x-card x-b" style="--c:#8dbbff">
       <div class="x-win" id="win"><div class="x-tabrow" role="group" aria-label="Editors"><button type="button" data-tab="0" aria-pressed="true">Viewport</button><button type="button" data-tab="1" aria-pressed="false">Shader</button><button type="button" data-tab="2" aria-pressed="false">UV</button><button type="button" data-tab="3" aria-pressed="false">Graph</button></div><div class="x-pane x-top" data-pane="0"><img src="media/ed-view3d.webp?v=f048d53c" alt="3D Viewport" loading="lazy" width="760" height="407"><b>3D Viewport</b></div><div class="x-pane" data-pane="1"><img src="media/ed-shader.webp?v=e75ea6f3" alt="Shader Editor" loading="lazy" width="760" height="407"><b>Shader Editor</b></div><div class="x-pane" data-pane="2"><img src="media/ed-uv.webp?v=569a05d7" alt="UV Editor" loading="lazy" width="760" height="407"><b>UV Editor</b></div><div class="x-pane" data-pane="3"><img src="media/ed-graph.webp?v=753eda7e" alt="Graph Editor" loading="lazy" width="760" height="407"><b>Graph Editor</b></div></div>
       <button type="button" class="x-swap" id="swap" data-clay aria-pressed="false">Turn panes into tabs</button>
-      <div class="x-words"><h3>Cleaner control of scene and editors</h3><p>TabFlow keeps your editors in tabs, so you stop resizing panes. Peekaboo picks geometry that is buried behind other geometry.</p><p class="x-links"><button type="button" data-clay data-open="tabs">Try TabFlow</button><button type="button" data-clay data-open="peek">Try Peekaboo</button></p></div>
+      <div class="x-words"><p class="x-who">TabFlow and Peekaboo</p><h3>Cleaner control of scene and editors</h3><p>TabFlow keeps your editors in tabs, so you stop resizing panes. Peekaboo picks geometry that is buried behind other geometry.</p><p class="x-links"><button type="button" data-clay data-open="tabs">Try TabFlow</button><button type="button" data-clay data-open="peek">Try Peekaboo</button></p></div>
     </article>
     <article class="x-card x-c" style="--c:#ffd98c">
       <div class="x-wipe" id="wipe"><img src="media/gobo-off.webp?v=23b2a842" alt="A candle, a watch and an open book in plain light" loading="lazy" width="1400" height="787"><img class="x-lit" src="media/gobos.webp?v=efde1950" alt="The same scene in light that falls through leaves and a window" loading="lazy" width="1400" height="787"><u aria-hidden="true"></u><b class="x-l">Plain light</b><b class="x-r">With a gobo</b><input type="range" id="wipex" min="0" max="100" value="45" aria-label="Slide between plain light and light with a gobo"></div>
-      <div class="x-words"><h3>Atmosphere without heavy geometry</h3><p>Gobos Master shapes mood and contrast with light patterns and fog, so the shadows do work you would otherwise model.</p><p class="x-links"><button type="button" data-clay data-open="light">Try Gobos Master</button><button type="button" data-clay data-open="cave">Try the cave</button></p></div>
+      <div class="x-words"><p class="x-who">Gobos Master</p><h3>Atmosphere without heavy geometry</h3><p>Gobos Master shapes mood and contrast with light patterns and fog, so the shadows do work you would otherwise model.</p><p class="x-links"><button type="button" data-clay data-open="light">Try Gobos Master</button><button type="button" data-clay data-open="cave">Try the cave</button></p></div>
     </article>
   </div>
+  <p class="x-maker"><img class="x-logo" src="media/artistic-squad.webp?v=ac6e3a2d" alt="" width="76" height="40"><b>Artistic Squad</b><span>Sculpt more</span></p>
+  <div class="x-bento x-four">
+    <article class="x-card x-pack" data-pack="alien" style="--c:#8fe6b4">
+      <div class="x-rub"><img data-src="media/why-alien0.webp?v=876453d6" alt="" width="880" height="660"><img src="media/why-alien1.webp?v=c966a6e4" alt="A bare clay bust in a cave that gets horns, eyes, ears and a nose" loading="lazy" width="880" height="660"><canvas aria-hidden="true"></canvas><small>Click a part of the head</small></div>
+      <div class="x-do" role="group" aria-label="Alien Maker"><button type="button" data-do="horns" aria-pressed="true">Horns</button><button type="button" data-do="eyes" aria-pressed="true">Eyes</button><button type="button" data-do="ears" aria-pressed="false">Ears</button><button type="button" data-do="nose" aria-pressed="false">Nose</button></div>
+      <div class="x-words"><p class="x-who">Alien Maker</p><h3>A creature to start from</h3><p>51 mesh body parts make the figure, 79 VDM brushes add features like eyes and ears. Peekaboo picks any part, even one behind the others.</p><p class="x-links"><button type="button" data-clay data-open="alien">Try the alien</button><button type="button" data-clay data-open="peek">Try Peekaboo</button></p></div>
+    </article>
+    <article class="x-card x-pack" data-pack="flesh" style="--c:#ff9d8c">
+      <div class="x-rub"><img data-src="media/why-flesh0.webp?v=1afbe26b" alt="" width="880" height="660"><img data-src="media/why-flesh1.webp?v=919d509d" alt="" width="880" height="660"><img src="media/why-flesh2.webp?v=e67193ee" alt="An empty spot in a cave where a lump of flesh with boils and teeth grows" loading="lazy" width="880" height="660"><canvas aria-hidden="true"></canvas><small>Click the flesh</small></div>
+      <div class="x-do" role="group" aria-label="Lab’s Flesh Blob Maker"><button type="button" data-do="bare" aria-pressed="false">Bare</button><button type="button" data-do="sculpted" aria-pressed="false">Sculpted</button><button type="button" data-do="painted" aria-pressed="true">Painted</button></div>
+      <div class="x-words"><p class="x-who">Lab’s Flesh Blob Maker</p><h3>A monster to keep it company</h3><p>The same pack sculpts the flesh and paints it. It holds 350 brushes, and Brushaboo shows you a preview before you pick one.</p><p class="x-links"><button type="button" data-clay data-open="flesh">Try the blob</button><button type="button" data-clay data-open="clay">Try Brushaboo</button></p></div>
+    </article>
+    <article class="x-card x-pack" data-pack="cave" style="--c:#f3c07f">
+      <div class="x-rub"><img data-src="media/why-cave0.webp?v=203a623e" alt="" width="880" height="660"><img src="media/why-cave1.webp?v=2dd86b11" alt="A smooth tunnel wall that breaks open into rock and stalactites" loading="lazy" width="880" height="660"><canvas aria-hidden="true"></canvas><small>Click the wall to break it</small></div>
+      <div class="x-do" role="group" aria-label="Cave Maker"><button type="button" data-do="smooth" aria-pressed="false">Smooth</button><button type="button" data-do="carved" aria-pressed="false">Carved</button></div>
+      <div class="x-words"><p class="x-who">Cave Maker</p><h3>A place for them to live</h3><p>30 VDM brushes shape the walls and 240 alpha brushes add the detail. Then Gobos Master brings patterned light and fog.</p><p class="x-links"><button type="button" data-clay data-open="cave">Try the cave</button><button type="button" data-clay data-open="light">Try Gobos Master</button></p></div>
+    </article>
+    <article class="x-card x-pack" data-pack="skin" style="--c:#d6d47c">
+      <div class="x-rub"><img data-src="media/why-skin0.webp?v=19870ed9" alt="" width="880" height="660"><img src="media/why-skin1.webp?v=a71c7037" alt="The face of a clay creature that gets green scales" loading="lazy" width="880" height="660"><canvas aria-hidden="true"></canvas><small>Rub the face</small></div>
+      <div class="x-do" role="group" aria-label="Creature Skin Maker"><button type="button" data-do="bare" aria-pressed="false">Bare</button><button type="button" data-do="covered" aria-pressed="false">Covered</button></div>
+      <div class="x-words"><p class="x-who">Creature Skin Maker</p><h3>Skin for all of them</h3><p>300 brushes and 75 alphas for creature skin. Use them on the alien, on the flesh blob or on anything else you sculpt.</p><p class="x-links"><button type="button" data-clay data-open="skin">Try the skin</button><button type="button" data-clay data-open="alien">Try the alien</button></p></div>
+    </article>
+  </div>
+  <p class="x-found x-made">The creature and the cave were made for this page, to show the idea. What each pack makes is on its product page.</p>
 </section>
 
 <section class="x-in x-wrap" id="inside" aria-labelledby="h2in">
@@ -493,6 +527,66 @@ window.demoGate = (play, calm, extra = {}) => {
   return api;
 };
 
+/* ------------------------------------------------ the four pack cards: the same view in two or three states, and a different way to get from one to the next.
+   alien: parts go on one by one. flesh: grows, then gets its color. cave: every click breaks the wall open. skin: rubbed on with the pointer.
+   A canvas is only drawn while something changes */
+function packCards(calm) {
+  const W = 880, H = 660, make = () => Object.assign(document.createElement('canvas'), { width: W, height: H }), ease = k => 1 - (1 - k) ** 3, out = {};
+  /* where the parts are: x, y, half width, half height, for a picture of 640 by 480 */
+  const PARTS = { horns: [[150, 90, 64, 62], [260, 60, 54, 40], [410, 70, 108, 66]], eyes: [[182, 222, 48, 92], [312, 220, 78, 96]], ears: [[108, 240, 46, 62], [500, 238, 92, 78], [560, 270, 112, 130]], nose: [[232, 297, 42, 22]] };
+  /* a rough edge that stays the same for one hole */
+  const rough = (n, a) => { const r = []; for (let i = 0; i < n; i++) r.push(1 - a + Math.random() * a * 2); return r; };
+  const hole = (g, x, y, r, edge) => { g.beginPath(); edge.forEach((e, i) => { const a = i / edge.length * Math.PI * 2; g.lineTo(x + Math.cos(a) * r * e, y + Math.sin(a) * r * e); }); g.closePath(); g.fill(); };
+  const smooth = (g, x, y, r, edge) => { const n = edge.length, at = i => { const e = edge[(i + n) % n], a = i / n * Math.PI * 2; return [x + Math.cos(a) * r * e, y + Math.sin(a) * r * e]; }; g.beginPath(); for (let i = 0; i <= n; i++) { const p = at(i), q = at(i + 1), m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; if (i) g.quadraticCurveTo(...p, ...m); else g.moveTo(...m); } g.closePath(); g.fill(); };
+
+  document.querySelectorAll('.x-pack').forEach(card => {
+    const kind = card.dataset.pack, box = card.querySelector('.x-rub'), pics = [...box.querySelectorAll('img')], view = box.querySelector('canvas'), g = view.getContext('2d'), mask = make(), m = mask.getContext('2d'), buttons = [...card.querySelectorAll('[data-do]')], hint = box.querySelector('small');
+    let raf = 0, last = 0, ready = false, busy = false, frames = 0; view.width = W; view.height = H; m.fillStyle = '#fff';
+    const wake = () => { if (!ready || raf) return; last = performance.now(); raf = requestAnimationFrame(tick); }, used = () => hint.classList.add('x-gone'), press = f => buttons.forEach(b => b.setAttribute('aria-pressed', f(b.dataset.do)));
+    /* moves v.k towards v.to, true while it is on its way */
+    const step = (v, dt, sec) => { if (v.k === v.to) return false; const d = calm ? 1 : dt / sec; v.k = v.to > v.k ? Math.min(v.to, v.k + d) : Math.max(v.to, v.k - d); return v.k !== v.to; };
+    const show = (a, b) => { g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, W, H); g.drawImage(mask, 0, 0); g.globalCompositeOperation = 'source-in'; g.drawImage(b, 0, 0, W, H); g.globalCompositeOperation = 'destination-over'; g.drawImage(a, 0, 0, W, H); };
+
+    const make4 = {
+      alien() {
+        const s = Object.fromEntries(Object.keys(PARTS).map(n => { const on = n === 'eyes' || n === 'horns' ? 1 : 0; return [n, { k: on, to: on }]; })), set = n => { s[n].to = s[n].to ? 0 : 1; press(b => !!s[b].to); wake(); };
+        return { set, state: () => Object.keys(s).filter(n => s[n].to).join(), tap(x, y) { let best = null, d = 1.5; for (const n in PARTS) for (const [a, b, w, h] of PARTS[n]) { const q = Math.hypot((x / W * 640 - a) / w, (y / H * 480 - b) / h); if (q < d) { d = q; best = n; } } if (best) set(best); return !!best; },
+          draw(dt) { let go = false; m.clearRect(0, 0, W, H); for (const n in PARTS) { const v = s[n]; go = step(v, dt, .45) || go; if (!v.k) continue; for (const [x, y, w, h] of PARTS[n]) { m.save(); m.translate(x / 640 * W, y / 480 * H); const k = .55 + .45 * ease(v.k); m.scale(w / 640 * W * k, h / 480 * H * k); const f = m.createRadialGradient(0, 0, .8, 0, 0, 1.08); f.addColorStop(0, `rgba(255,255,255,${v.k})`); f.addColorStop(1, 'rgba(255,255,255,0)'); m.fillStyle = f; m.fillRect(-1.1, -1.1, 2.2, 2.2); m.restore(); } } show(pics[0], pics[1]); return go; } };
+      },
+      flesh() {
+        const names = ['bare', 'sculpted', 'painted'], v = { k: 1, to: 1 }; let from = 1, now = 2, edge = rough(14, .14), at = [W * .42, H * .54];
+        const go = i => { if (i === now) return; from = now; now = i; v.k = 0; edge = rough(14, .14); press(b => b === names[now]); wake(); };
+        return { set: n => { at = [W * .42, H * .54]; go(names.indexOf(n)); }, state: () => names[now], tap(x, y) { at = [x, y]; go((now + 1) % 3); return true; }, draw(dt) { const on = step(v, dt, .75); m.clearRect(0, 0, W, H); m.filter = 'none'; smooth(m, ...at, 1300 * v.k ** 1.7, edge); show(pics[from], pics[now]); return on; } };
+      },
+      cave() {
+        let holes = [], full = false; const add = (x, y, r, k = 0) => holes.push({ x, y, r, k, to: 1, edge: rough(17, .2) }); add(W * .2, H * .3, 300, 1); add(W * .5, H * .2, 270, 1); add(W * .42, H * .62, 210, 1);
+        const say = () => press(b => b === 'carved' ? full : !holes.some(h => h.to));
+        return { set(n) { if (n === 'carved') { if (!full) { full = true; add(W / 2, H / 2, 760); } } else { full = false; holes.forEach(h => { h.to = 0; }); } say(); wake(); }, state: () => full ? 'carved' : String(holes.filter(h => h.to).length), tap(x, y) { if (full) return false; add(x, y, 105 + Math.random() * 60); if (holes.length > 24) { full = true; add(W / 2, H / 2, 760); } say(); wake(); return true; },
+          draw(dt) { let go = false; m.clearRect(0, 0, W, H); holes.forEach(h => { go = step(h, dt, h.r > 700 ? .8 : .34) || go; if (h.k) hole(m, h.x, h.y, h.r * (h.to ? ease(h.k) : h.k), h.edge); }); holes = holes.filter(h => h.to || h.k); show(pics[0], pics[1]); return go; } };
+      },
+      skin() {
+        const ink = make(), q = ink.getContext('2d'), all = { k: 0, to: 0 }, gone = { k: 0, to: 0 }; let was = null, edge = rough(16, .1), some = true;
+        const dab = (x, y, r = 62) => { const f = q.createRadialGradient(x, y, r * .62, x, y, r); f.addColorStop(0, '#fff'); f.addColorStop(1, 'rgba(255,255,255,0)'); q.fillStyle = f; q.fillRect(x - r, y - r, r * 2, r * 2); };
+        const wash = () => { q.clearRect(0, 0, W, H); gone.k = gone.to = 0; }, say = () => press(b => b === 'covered' ? !!all.to : !all.to && !some);
+        for (let i = 0; i <= 20; i++) for (let j = 0; j < 5; j++) dab(j * 74 + Math.sin(i * .9) * 26 + i * 2, i * 34, 72);
+        return { set(n) { if (n === 'covered') { edge = rough(16, .1); all.to = 1; } else { all.to = 0; if (some) gone.to = 1; some = false; } say(); wake(); }, state: () => all.to ? 'covered' : some ? 'some' : 'bare', leave() { was = null; },
+          rub(x, y) { if (all.to) return false; if (gone.to) wash(); const a = was || [x, y], n = Math.max(1, Math.ceil(Math.hypot(x - a[0], y - a[1]) / 18)); for (let i = 1; i <= n; i++) dab(a[0] + (x - a[0]) * i / n, a[1] + (y - a[1]) * i / n); was = [x, y]; if (!some) { some = true; say(); } wake(); return true; },
+          draw(dt) { const a = step(all, dt, .8), b = step(gone, dt, .4); if (gone.k === 1) wash(); m.clearRect(0, 0, W, H); m.globalAlpha = 1 - gone.k; m.drawImage(ink, 0, 0); m.globalAlpha = 1; if (all.k) smooth(m, W * .42, H * .5, 900 * all.k ** 1.5, edge); show(pics[0], pics[1]); return a || b; } };
+      },
+    }[kind]();
+
+    function tick(t) { raf = 0; const dt = Math.min(.05, (t - last) / 1000); last = t; frames++; busy = make4.draw(dt); if (busy) raf = requestAnimationFrame(tick); }
+    buttons.forEach(b => b.addEventListener('click', () => { used(); make4.set(b.dataset.do); }));
+    const spot = e => { const r = view.getBoundingClientRect(), s = Math.max(r.width / W, r.height / H); return [(e.clientX - r.left - (r.width - W * s) / 2) / s, (e.clientY - r.top - (r.height - H * s) / 2) / s]; };
+    if (make4.tap) view.addEventListener('click', e => { if (make4.tap(...spot(e))) used(); });
+    if (make4.rub) { const rub = e => { if (make4.rub(...spot(e))) used(); }; view.addEventListener('pointerdown', e => { make4.leave(); rub(e); }); view.addEventListener('pointermove', rub); for (const n of ['pointerleave', 'pointercancel']) view.addEventListener(n, () => make4.leave()); }
+    /* the pictures load when the card is near, the canvas takes over when all of them are there */
+    new IntersectionObserver((l, o) => { if (!l.some(e => e.isIntersecting)) return; o.disconnect(); Promise.all(pics.map(p => { if (p.dataset.src) p.src = p.dataset.src; return p.decode(); })).then(() => { ready = true; make4.draw(0); view.classList.add('x-on'); card.classList.add('x-ready'); }, () => { hint.hidden = true; }); }, { rootMargin: '700px' }).observe(box);
+    out[kind] = { state: make4.state, frames: () => frames, ready: () => ready };
+  });
+  return out;
+}
+
 (() => {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], clamp = (v, a, b) => Math.min(b, Math.max(a, v)), B = window.BUNDLE, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let framed = false; try { framed = window.self !== window.top; } catch (e) { framed = true; } if (framed) document.documentElement.classList.add('is-embedded');
@@ -562,6 +656,8 @@ window.demoGate = (play, calm, extra = {}) => {
   /* in the frame of the store a jump to #try moves nothing, scrollIntoView does move the store page */
   if (document.documentElement.classList.contains('is-embedded')) $$('a[href^="#"]:not(.x-skip)').forEach(a => a.addEventListener('click', e => { const to = document.getElementById(a.getAttribute('href').slice(1)); if (!to) return; e.preventDefault(); to.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' }); }));
   $$('[data-open]').forEach(b => b.addEventListener('click', () => { select(b.dataset.open, true); toStage(); }));
+
+  test.packs = packCards(calm);
 
   /* ---------- three things to play with ---------- */
   {
